@@ -91,7 +91,11 @@ body.light{color-scheme:light;--bg:#f6f4f1;--surface:#eeeae8;--panel:#e8e4e2;--i
   .nav-hackme{padding:0 12px}
 }
 /* In light theme, the header remains its existing theme; use text with strong contrast. */
-body.light .nav-hackme {color:var(--text, #151515);border-color:#ca474a;background:rgba(229,9,20,.06)}
+body.light .nav-hackme {
+  color: #fff;
+  border-color: #ca474a;
+  background: rgba(229, 9, 20, 0.06);
+}
 
 /* Portfolio pull cord: v3 VEYVIK physics, portfolio palette and header geometry.
    Full-screen SVG never blocks navigation; only the small handle is interactive. */
