@@ -224,11 +224,11 @@ const ADVANCED_DEFAULTS = {
     hover: 50,
     grain: 0,
     vignette: 0,
-    sense: 290,
-    release: 215,
-    shine: "#EDF0F7",
-    rim: 100,
-    glint: 100,
+    sense: 235,
+    release: 250,
+    shine: "#B8B9BE",
+    rim: 42,
+    glint: 65,
     shadow: 20,
     gloveScale: 155,
     pressScale: 96,
@@ -1197,7 +1197,7 @@ function __OriginkitBase_VenomButton(props) {
     })();
     window.addEventListener("pagehide", () => cleanup?.(), { once: true });
 }
-__OriginkitBase_VenomButton({ label: "Let's collaborate ↗", size: 56, cursor: "native", autoplay: false, background: "#000000", gooColor: "#161923" });
+__OriginkitBase_VenomButton({ label: "Let's collaborate ↗", size: 56, cursor: "native", autoplay: false, background: "#000000", gooColor: "#010102" });
 
 
 const hire = document.getElementById('spider-hire');
