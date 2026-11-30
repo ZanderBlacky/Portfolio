@@ -123,9 +123,9 @@ body.light .nav-hackme {
 .spider-stage{position:absolute;width:680px;height:480px;left:calc(50% - 340px);top:calc(50% - 240px);display:flex;align-items:center;justify-content:center;pointer-events:none;isolation:isolate;overflow:visible}
 .spider-stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #spider-gloss{z-index:1}#spider-silk{z-index:3}
-#spider-hire{position:relative;z-index:2;pointer-events:auto;display:inline-flex;align-items:center;justify-content:space-between;gap:20px;width:137px;height:46px;padding:6px 6px 6px 21px;border:0;border-radius:80px;background:transparent;color:#fff;font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap;text-shadow:0 1px 1px #0008;cursor:pointer;transform-origin:center;outline-offset:4px}
+#spider-hire{position:relative;z-index:2;pointer-events:auto;display:inline-flex;align-items:center;justify-content:space-between;gap:20px;width:137px;height:46px;padding:6px 6px 6px 21px;border:1px solid rgba(255,255,255,.17);border-radius:80px;background:transparent;color:#fff;font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap;text-shadow:0 1px 1px #0008;cursor:pointer;transform-origin:center;outline-offset:4px}
 #spider-hire:focus-visible{outline:2px solid #e50914}
 .spider-arrow{display:grid;place-items:center;background:#fff;color:#111;width:32px;height:32px;border-radius:50%;font-size:16px;line-height:1}
-.spider-stage.spider-fallback #spider-hire{background:#020203;box-shadow:inset 0 1px 1px #ffffff35,0 8px 20px #0003}
+.spider-stage.spider-fallback #spider-hire{background:#050505;box-shadow:none}
 @media(max-width:390px){.spider-slot{width:120px}.spider-stage{left:calc(50% - 340px)}#spider-hire{width:120px;padding-left:14px;gap:10px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.spider-stage canvas{display:none}.spider-stage #spider-hire{background:#020203;border:1px solid #ffffff6b}}
+@media(prefers-reduced-motion:reduce){.spider-stage canvas{display:none}.spider-stage #spider-hire{background:#050505;border:1px solid #ffffff40}}

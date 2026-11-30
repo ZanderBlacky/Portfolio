@@ -211,9 +211,9 @@ void main(){
     vec3 n = normalize(vec3(g * slope, 1.0));
     vec3 R = reflect(vec3(0.0, 0.0, -1.0), n);
     float fres = 0.05 + 0.95 * pow(1.0 - max(n.z, 0.0), 3.0);
-    col = uBase + min(env(R) * fres * uRim, 1.0) * uShine;
-    col += pow(max(dot(R, normalize(vec3(-0.35, -0.75, 0.56))), 0.0), 70.0) * 1.2 * uGlint;
-    col += pow(max(dot(R, normalize(vec3(0.55, -0.35, 0.76))), 0.0), 140.0) * 0.55 * uGlint;
+    // Matte black capsule: no environment reflections or specular hot spots.
+    // Preserve the simulated body and strands; only change their surface finish.
+    col = uBase + vec3(0.014) * max(n.z, 0.0);
   }
   float alpha = aa + (1.0 - aa) * sh;
   gl_FragColor = vec4(col * aa, alpha);
