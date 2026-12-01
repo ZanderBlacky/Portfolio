@@ -315,3 +315,13 @@ body.light .nav-hackme{color:#fff}
 .simulation-grid h4{font-size:16px;line-height:1.4;letter-spacing:-.02em;font-weight:600;margin:12px 0}
 .simulation-grid p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
 @media(max-width:700px){.simulation-grid{grid-template-columns:1fr;gap:6px}.simulation-heading{margin-top:37px}.project-art-symbol{font-size:82px}.credential-panel .credential-primary{align-items:start;flex-direction:column;gap:5px}}
+
+/* Featured Projects: consistent, purpose-built vector artwork instead of font glyphs. */
+.project-card .project-art{position:relative;display:grid;place-items:center;height:165px;min-height:165px;overflow:hidden;color:#d54b49}
+.project-card .project-art::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,rgba(216,75,67,.14) 0%,rgba(216,75,67,.06) 28%,transparent 66%)}
+.project-card .project-art svg.project-icon{position:relative;z-index:1;display:block;width:120px;height:120px;max-width:80%;stroke:currentColor;stroke-width:2.2;fill:none;opacity:.95;filter:drop-shadow(0 0 16px rgba(216,75,67,.18));transition:transform .35s ease,filter .35s ease}
+.project-card:hover .project-art svg.project-icon{transform:scale(1.055);filter:drop-shadow(0 0 22px rgba(216,75,67,.26))}
+body.light .project-card .project-art{color:#c84740}
+body.light .project-card .project-art::before{background:radial-gradient(circle at center,rgba(200,71,64,.10) 0%,rgba(200,71,64,.04) 30%,transparent 66%)}
+@media(max-width:700px){.project-card .project-art{height:150px;min-height:150px}.project-card .project-art svg.project-icon{width:105px;height:105px}}
+@media(prefers-reduced-motion:reduce){.project-card .project-art svg.project-icon{transition:none}}
