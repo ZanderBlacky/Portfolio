@@ -524,7 +524,7 @@ function __OriginkitBase_VenomButton(props) {
             return d;
         };
         const fit = () => {
-            dpr = Math.min(2, window.devicePixelRatio || 1);
+            dpr = Math.min(1.5, window.devicePixelRatio || 1);
             w = stage.offsetWidth;
             h = stage.offsetHeight;
             hc.width = Math.max(1, Math.round(w * dpr));
