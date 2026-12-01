@@ -406,3 +406,7 @@ body.light .project-card .project-art::before{background:radial-gradient(circle 
 .hire-dialog :is(a,button):focus-visible{outline:2px solid #e85b58;outline-offset:3px}
 @media(max-width:700px){.hire-dialog{place-items:end center}.hire-dialog-card{width:100%;max-height:calc(100dvh - 34px);border-radius:25px 25px 0 0;padding:25px 23px max(26px,env(safe-area-inset-bottom));transform:translateY(35px);}.hire-dialog.is-open .hire-dialog-card{transform:translateY(0)}.hire-dialog-card h2{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.hire-dialog,.hire-dialog-card,.hire-dialog-actions a{transition:none}}
+
+/* Footer Spider Silk. Desktop mouse only; a passive overlay that never blocks links. */
+.footer-silk-canvas{position:fixed;inset:0;z-index:45;width:100vw;height:100dvh;pointer-events:none!important;touch-action:auto;opacity:1}
+@media(max-width:1080px), (pointer:coarse), (hover:none), (prefers-reduced-motion:reduce){.footer-silk-canvas{display:none!important}}
