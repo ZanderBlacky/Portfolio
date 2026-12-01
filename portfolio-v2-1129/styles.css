@@ -378,3 +378,31 @@ body.light .project-card .project-art::before{background:radial-gradient(circle 
   #experience .simulation-grid article:last-child{border-bottom:0}
   #experience .simulation-grid h4{line-height:1.4}
 }
+
+/* Hire Me contact panel. Shared interactive experience, responsive presentation. */
+.hire-dialog{position:fixed;inset:0;z-index:150;display:grid;place-items:center;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
+.hire-dialog.is-open{visibility:visible;opacity:1;pointer-events:auto}
+.hire-dialog-backdrop{position:absolute;inset:0;background:rgba(4,4,6,.76);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hire-dialog-card{position:relative;z-index:1;width:min(480px,calc(100vw - 36px));max-height:calc(100dvh - 30px);overflow-y:auto;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:#141315;color:#f8f6f6;box-shadow:0 24px 80px rgba(0,0,0,.36);padding:30px;transform:translateY(16px) scale(.98);transition:transform .3s var(--ease)}
+.hire-dialog.is-open .hire-dialog-card{transform:translateY(0) scale(1)}
+.hire-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hire-dialog-kicker{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.15em;font-weight:650;color:#b4aeb0}
+.hire-dialog-status{width:7px;height:7px;display:block;background:#e50914;border-radius:50%;box-shadow:0 0 12px rgba(229,9,20,.45)}
+.hire-dialog-close{width:36px;height:36px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.05);color:white;cursor:pointer;font-size:15px}
+.hire-dialog-card h2{font-size:clamp(33px,5vw,49px);line-height:1.08;letter-spacing:-.055em;margin:28px 0 18px;font-weight:700}
+.hire-dialog-card h2 em{font-style:normal;color:#ea6366}
+.hire-dialog-card>p#hire-dialog-description{font-size:14px;line-height:1.7;color:#bbb4b6;margin:0 0 28px;max-width:400px}
+.hire-dialog-actions{display:grid;gap:10px}
+.hire-dialog-actions a{display:flex;align-items:center;justify-content:space-between;min-height:53px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:650;padding:9px 10px 9px 20px;transition:transform .2s ease,background .2s ease}
+.hire-dialog-actions a:hover{transform:translateY(-2px)}
+.hire-dialog-actions a span{display:grid;place-items:center;border-radius:50%;width:32px;height:32px;font-size:17px}
+.hire-dialog-main{background:#cf302b;color:white}
+.hire-dialog-main span{background:white;color:#151515}
+.hire-dialog-secondary{background:transparent;color:#f4f1f1;border:1px solid rgba(255,255,255,.27)}
+.hire-dialog-secondary span{background:#272629;color:#fff}
+.hire-dialog-copy{display:flex;align-items:center;gap:10px;border:0;background:none;padding:19px 0 5px;color:#ddd7d9;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.hire-copy-icon{font-size:18px;text-decoration:none}
+.hire-dialog-email{font-size:12px;color:#9c9598;margin:5px 0 0;overflow-wrap:anywhere}
+.hire-dialog :is(a,button):focus-visible{outline:2px solid #e85b58;outline-offset:3px}
+@media(max-width:700px){.hire-dialog{place-items:end center}.hire-dialog-card{width:100%;max-height:calc(100dvh - 34px);border-radius:25px 25px 0 0;padding:25px 23px max(26px,env(safe-area-inset-bottom));transform:translateY(35px);}.hire-dialog.is-open .hire-dialog-card{transform:translateY(0)}.hire-dialog-card h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.hire-dialog,.hire-dialog-card,.hire-dialog-actions a{transition:none}}

@@ -1225,10 +1225,5 @@ function __OriginkitBase_VenomButton(props) {
 __OriginkitBase_VenomButton({ label: "Let's collaborate ↗", size: 56, reach: 340, cursor: "native", autoplay: false, background: "#000000", gooColor: "#010102" });
 
 
-const hire = document.getElementById('spider-hire');
-if (hire) hire.addEventListener('click', () => {
- const contact=document.getElementById('contact');
- if (contact){contact.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});history.replaceState(null,'','#contact');}
- else location.hash='contact';
-});
+// Hire Me click is handled by contact-panel.js on both desktop and mobile.
 })();
