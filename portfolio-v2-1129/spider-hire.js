@@ -339,6 +339,13 @@ function __OriginkitBase_VenomButton(props) {
     const btnRef = { current: document.getElementById("spider-hire") };
     const glRef = { current: document.getElementById("spider-gloss") };
     const handRef = { current: document.getElementById("spider-silk") };
+    // Keep the visual effect and button outside .hero (overflow:hidden).
+    // .spider-slot stays in the hero as the layout anchor.
+    const spiderSlot = document.querySelector(".spider-slot");
+    if (spiderSlot && stageRef.current && stageRef.current.parentElement !== document.body) {
+        document.body.appendChild(stageRef.current);
+    }
+
     const setFallback = (v) => { if (v) {
         stageRef.current.classList.add("spider-fallback");
         glRef.current.style.display = "none";
@@ -470,6 +477,15 @@ function __OriginkitBase_VenomButton(props) {
         // throughout, so a zoomed Framer canvas or a CSS-scaled parent changes nothing.
         const pill = { x: 0, y: 0, w: 0, h: 0, r: 0, ls: 0, P: 1 };
         const measure = () => {
+            // Follow the original hero location in viewport coordinates.
+            // This is recomputed on each animation frame, including while scrolling.
+            if (spiderSlot) {
+                const bounds = spiderSlot.getBoundingClientRect();
+                const x = Math.round(bounds.left * 10) / 10;
+                const y = Math.round(bounds.top * 10) / 10;
+                if (btn.style.left !== x + "px") btn.style.left = x + "px";
+                if (btn.style.top !== y + "px") btn.style.top = y + "px";
+            }
             const bw = btn.offsetWidth, bh = btn.offsetHeight;
             pill.w = bw * press;
             pill.h = bh * press;
