@@ -261,3 +261,32 @@ body.light .nav-hackme{color:#fff}
   }
   body.light .hero .hero-actions { color:#1b1b1b; }
 }
+
+
+/* Mobile corrections: only the in-hero Hire Me link should be visible.
+   The desktop WebGL stage can be portaled to <body> and must be hidden
+   regardless of whether its initialization class was applied. */
+@media (max-width:1080px), (pointer:coarse) {
+  #spider-stage,
+  #spider-stage.spider-mobile-static {
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+  .mobile-hire-link { display:inline-flex; }
+}
+
+/* Keep copyright and tagline on one line on mobile. */
+@media (max-width:700px) {
+  footer .footer-meta {
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    font-size:clamp(7px,1.8vw,10px);
+    letter-spacing:0;
+  }
+  footer .footer-meta span { white-space:nowrap; }
+}
