@@ -129,3 +129,12 @@ body.light .nav-hackme {
 .spider-stage.spider-fallback #spider-hire{background:#050505;box-shadow:none}
 @media(max-width:390px){.spider-slot{width:120px}.spider-stage{left:calc(50% - 340px)}#spider-hire{width:120px;padding-left:14px;gap:10px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.spider-stage canvas{display:none}.spider-stage #spider-hire{background:#050505;border:1px solid #ffffff40}}
+
+
+/* Expertise icons: high contrast in both themes. */
+.expertise-row .row-arrow{color:#fff;background:#2d2b2f;border:1px solid rgba(255,255,255,.12);font-weight:500}
+body.light .expertise-row .row-arrow{color:#fff;background:#2d2b2f;border-color:#2d2b2f}
+.expertise-row:hover .row-arrow,body.light .expertise-row:hover .row-arrow{background:var(--red);border-color:var(--red);color:#fff}
+/* HackMe: text-only header badge; preserve contrast in both themes. */
+.nav-hackme{gap:0;color:#fff}
+body.light .nav-hackme{color:#fff}
