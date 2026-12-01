@@ -135,6 +135,7 @@ body.light .nav-hackme {
 .expertise-row .row-arrow{color:#fff;background:#2d2b2f;border:1px solid rgba(255,255,255,.12);font-weight:500}
 body.light .expertise-row .row-arrow{color:#fff;background:#2d2b2f;border-color:#2d2b2f}
 .expertise-row:hover .row-arrow,body.light .expertise-row:hover .row-arrow{background:var(--red);border-color:var(--red);color:#fff}
-/* HackMe: text-only header badge; preserve contrast in both themes. */
-.nav-hackme{gap:0;color:#fff}
+/* HackMe icon stays red and label stays white in both themes. */
+.nav-hackme{gap:8px;color:#fff}
 body.light .nav-hackme{color:#fff}
+.nav-hackme .nav-hackme-symbol,body.light .nav-hackme .nav-hackme-symbol{color:#e50914}
