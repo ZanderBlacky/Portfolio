@@ -298,3 +298,20 @@ body.light .nav-hackme{color:#fff}
     border-bottom-right-radius:0;
   }
 }
+
+/* Professional profile refresh — inherits the existing desktop/mobile architecture. */
+.project-art-symbol{font-size:clamp(68px,7vw,108px);font-weight:300;line-height:1;color:rgba(231,55,63,.78);text-shadow:0 0 50px rgba(229,9,20,.14);user-select:none}
+.project-card .project-badge-preview{opacity:.55}
+.credential-panel .credential-primary strong{font-weight:700;font-size:clamp(13px,1.5vw,16px)}
+.credential-note{font-size:12px;line-height:1.7;color:#b2adaf;margin:24px 0 0}
+.experience-link{display:inline-flex;margin-top:13px;color:var(--red-soft);font-size:12px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.experience-link:hover{color:var(--ink)}
+.simulation-heading{margin-top:56px;margin-bottom:20px}
+.simulation-heading h3{font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.035em;margin:14px 0 6px}
+.simulation-heading p{font-size:13px;color:var(--muted);margin:0}
+.simulation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.simulation-grid article{border-top:1px solid var(--line);padding:18px 0}
+.simulation-grid article>span{font-size:10px;color:var(--red-soft);letter-spacing:.06em}
+.simulation-grid h4{font-size:16px;line-height:1.4;letter-spacing:-.02em;font-weight:600;margin:12px 0}
+.simulation-grid p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
+@media(max-width:700px){.simulation-grid{grid-template-columns:1fr;gap:6px}.simulation-heading{margin-top:37px}.project-art-symbol{font-size:82px}.credential-panel .credential-primary{align-items:start;flex-direction:column;gap:5px}}
