@@ -3,11 +3,21 @@
   handle.setAttribute('aria-pressed',String(isLight));
   handle.setAttribute('aria-label',isLight?'Switch to dark appearance':'Switch to light appearance');
   status.textContent=(isLight?'Light':'Dark')+' mode';
+  const mobileToggle=document.getElementById('mobile-theme-toggle');
+  if(mobileToggle){
+    mobileToggle.setAttribute('aria-pressed',String(isLight));
+    mobileToggle.setAttribute('aria-label',isLight?'Switch to dark appearance':'Switch to light appearance');
+    mobileToggle.title=isLight?'Switch to dark appearance':'Switch to light appearance';
+    const glyph=mobileToggle.querySelector('.mobile-theme-glyph');
+    if(glyph)glyph.textContent=isLight?'☾':'☀';
+  }
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',isLight?'#f6f4f1':'#09090b');
   try{localStorage.setItem('portfolio-theme',t)}catch{}
   updateContrast();
 }
 function toggle(){theme(document.body.classList.contains('light')?'dark':'light')}
+const mobileToggle=document.getElementById('mobile-theme-toggle');
+mobileToggle?.addEventListener('click',toggle);
 function updateContrast(){
   const hero=document.querySelector('#home');
   const aboveDarkHero=hero&&hero.getBoundingClientRect().bottom>170;

@@ -140,3 +140,26 @@ body.light .expertise-row .row-arrow{color:#fff;background:#2d2b2f;border-color:
 .nav-hackme{gap:8px;color:#fff}
 body.light .nav-hackme{color:#fff}
 .nav-hackme .nav-hackme-symbol,body.light .nav-hackme .nav-hackme-symbol{color:#e50914}
+
+/* Mobile site: use the compact theme button; reserve the hanging cord for desktop. */
+.mobile-theme-toggle{display:none}
+@media(max-width:1080px), (pointer:coarse){
+  #pull-cord{display:none!important}
+  .mobile-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;color:#fff;background:#ffffff0a;border:1px solid #ffffff45;border-radius:50%;font:inherit;cursor:pointer;padding:0}
+  .mobile-theme-glyph{font-size:19px;line-height:1}
+  .mobile-theme-toggle:focus-visible{outline:2px solid #e50914;outline-offset:3px}
+  .spider-slot{position:relative;isolation:auto}
+  .spider-stage,.spider-stage.spider-mobile-static{position:relative;inset:auto;transform:none;width:100%;height:46px;display:block;isolation:auto;overflow:visible;z-index:auto;pointer-events:none}
+  .spider-stage canvas{display:none!important}
+  #spider-hire{position:relative;left:auto!important;top:auto!important;transform:none!important;width:137px;height:46px;background:#050505;border:1px solid rgba(255,255,255,.25);box-shadow:none;pointer-events:auto}
+  .spider-stage.spider-fallback #spider-hire{background:#050505}
+}
+@media(max-width:700px){
+  .hero-description{display:none!important}
+  .hero-actions{margin-bottom:22px!important;gap:0}
+  .hero-buttons{justify-content:center;gap:12px}
+}
+@media(max-width:390px){
+  #spider-hire{width:120px}
+  .hero-buttons{gap:8px}
+}

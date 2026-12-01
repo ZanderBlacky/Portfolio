@@ -339,6 +339,13 @@ function __OriginkitBase_VenomButton(props) {
     const btnRef = { current: document.getElementById("spider-hire") };
     const glRef = { current: document.getElementById("spider-gloss") };
     const handRef = { current: document.getElementById("spider-silk") };
+    // Touch/mobile navigation uses a stable, non-WebGL button in its original layout slot.
+    // Avoid portaling the CTA and running the animation loop on smaller screens.
+    if (window.matchMedia('(max-width:1080px), (pointer:coarse)').matches) {
+        stageRef.current?.classList.add('spider-mobile-static');
+        return;
+    }
+
     // Keep the visual effect and button outside .hero (overflow:hidden).
     // .spider-slot stays in the hero as the layout anchor.
     const spiderSlot = document.querySelector(".spider-slot");
