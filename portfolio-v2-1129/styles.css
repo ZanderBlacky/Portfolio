@@ -181,14 +181,8 @@ body.light .nav-hackme{color:#fff}
 @media(max-width:700px){
   .hero-actions{position:relative;z-index:4;margin-bottom:22px!important}
   .hero-buttons{position:relative;isolation:isolate;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;width:100%;max-width:355px;margin-inline:auto;gap:10px}
-  .hero-buttons::before{
-    content:"";position:absolute;z-index:-1;pointer-events:none;
-    inset:-30px -12px -15px;border-radius:32px;
-    background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.10) 28%,rgba(0,0,0,.25) 100%);
-    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
-    -webkit-mask-image:linear-gradient(to bottom,transparent,black 32%,black);
-    mask-image:linear-gradient(to bottom,transparent,black 32%,black);
-  }
+  /* Blur is now provided by the full-width hero-bottom overlay. */
+  .hero-buttons::before{display:none!important}
   .spider-slot{flex:0 1 140px;width:auto;min-width:0;height:46px;z-index:auto}
   .mobile-hire-link{width:100%}
   .hero-buttons>.pill-primary{flex:0 1 165px;min-width:0;white-space:nowrap}
@@ -198,4 +192,19 @@ body.light .nav-hackme{color:#fff}
   .spider-slot{flex-basis:126px}
   .hero-buttons>.pill-primary{flex-basis:158px}
   .mobile-hire-link{padding-left:14px;font-size:11px}
+}
+
+/* Mobile: full-width translucent blur band across the bottom of the hero,
+   not just behind the button pills. The portrait above stays sharp. */
+@media(max-width:700px){
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;
+    height:116px;z-index:2;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.12) 34%,rgba(0,0,0,.32) 100%);
+    -webkit-backdrop-filter:blur(7px);
+    backdrop-filter:blur(7px);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.7) 25%,#000 56%);
+    mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.7) 25%,#000 56%);
+  }
+  .hero-actions{z-index:4}
 }
