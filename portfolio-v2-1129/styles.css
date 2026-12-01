@@ -325,3 +325,56 @@ body.light .project-card .project-art{color:#c84740}
 body.light .project-card .project-art::before{background:radial-gradient(circle at center,rgba(200,71,64,.10) 0%,rgba(200,71,64,.04) 30%,transparent 66%)}
 @media(max-width:700px){.project-card .project-art{height:150px;min-height:150px}.project-card .project-art svg.project-icon{width:105px;height:105px}}
 @media(prefers-reduced-motion:reduce){.project-card .project-art svg.project-icon{transition:none}}
+
+/* Distinguish employment from virtual job simulations on compact screens only. */
+.simulation-panel{display:contents}
+@media(max-width:700px){
+  #experience .simulation-panel{
+    display:block;
+    margin-top:42px;
+    padding:24px 18px 8px;
+    border:1px solid rgba(145,145,145,.2);
+    border-radius:20px;
+    background:rgba(255,255,255,.045);
+  }
+  body.light #experience .simulation-panel{
+    background:#f1efed;
+    border-color:rgba(29,24,24,.12);
+  }
+  #experience .simulation-heading{
+    margin:0 0 5px;
+    padding:0 0 20px;
+    border-bottom:1px solid rgba(145,145,145,.24);
+  }
+  #experience .simulation-heading .section-kicker{
+    display:block;
+    font-size:10px;
+    line-height:1.55;
+    letter-spacing:.11em;
+    font-weight:700;
+    color:var(--red-soft);
+  }
+  #experience .simulation-heading h3{
+    margin:11px 0 7px;
+    font-size:clamp(23px,6vw,28px);
+    line-height:1.16;
+  }
+  #experience .simulation-heading p{
+    max-width:28rem;
+    font-size:12px;
+    line-height:1.55;
+  }
+  #experience .simulation-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+  }
+  #experience .simulation-grid article{
+    border-top:0;
+    border-bottom:1px solid rgba(145,145,145,.22);
+    padding:21px 0;
+    min-width:0;
+  }
+  #experience .simulation-grid article:last-child{border-bottom:0}
+  #experience .simulation-grid h4{line-height:1.4}
+}
