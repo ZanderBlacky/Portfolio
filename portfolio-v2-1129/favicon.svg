@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="LS.">
+  <rect width="64" height="64" rx="13" fill="#09090b"/>
+  <g fill="#f5f4f3" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="34" letter-spacing="-4">
+    <text x="7" y="43">LS</text>
+  </g>
+  <circle cx="54" cy="41" r="4" fill="#e50914"/>
+</svg>
