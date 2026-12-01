@@ -226,8 +226,8 @@ const ADVANCED_DEFAULTS = {
     hover: 50,
     grain: 0,
     vignette: 0,
-    sense: 235,
-    release: 250,
+    sense: 425,
+    release: 430,
     shine: "#77777C",
     rim: 9,
     glint: 6,
@@ -1215,7 +1215,7 @@ function __OriginkitBase_VenomButton(props) {
     })();
     window.addEventListener("pagehide", () => cleanup?.(), { once: true });
 }
-__OriginkitBase_VenomButton({ label: "Let's collaborate ↗", size: 56, cursor: "native", autoplay: false, background: "#000000", gooColor: "#010102" });
+__OriginkitBase_VenomButton({ label: "Let's collaborate ↗", size: 56, reach: 340, cursor: "native", autoplay: false, background: "#000000", gooColor: "#010102" });
 
 
 const hire = document.getElementById('spider-hire');
