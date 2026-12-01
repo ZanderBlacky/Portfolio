@@ -290,3 +290,11 @@ body.light .nav-hackme{color:#fff}
   }
   footer .footer-meta span { white-space:nowrap; }
 }
+
+/* Mobile only: square bottom corners of the first (hero) container. */
+@media (max-width:700px) {
+  .hero, body.light .hero {
+    border-bottom-left-radius:0;
+    border-bottom-right-radius:0;
+  }
+}
