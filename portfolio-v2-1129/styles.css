@@ -406,3 +406,10 @@ body.light .project-card .project-art::before{background:radial-gradient(circle 
 .hire-dialog :is(a,button):focus-visible{outline:2px solid #e85b58;outline-offset:3px}
 @media(max-width:700px){.hire-dialog{place-items:end center}.hire-dialog-card{width:100%;max-height:calc(100dvh - 34px);border-radius:25px 25px 0 0;padding:25px 23px max(26px,env(safe-area-inset-bottom));transform:translateY(35px);}.hire-dialog.is-open .hire-dialog-card{transform:translateY(0)}.hire-dialog-card h2{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.hire-dialog,.hire-dialog-card,.hire-dialog-actions a{transition:none}}
+
+/* Mobile theme indicator: force vector artwork instead of iOS colour emoji. */
+.mobile-theme-glyph{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;color:inherit}
+.mobile-theme-glyph svg{display:block;width:21px;height:21px;stroke:currentColor;fill:none;flex:none}
+.mobile-theme-glyph .mobile-theme-moon{display:none}
+body.light .mobile-theme-glyph .mobile-theme-sun{display:none}
+body.light .mobile-theme-glyph .mobile-theme-moon{display:block}

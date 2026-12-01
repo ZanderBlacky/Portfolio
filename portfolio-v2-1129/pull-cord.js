@@ -8,8 +8,7 @@
     mobileToggle.setAttribute('aria-pressed',String(isLight));
     mobileToggle.setAttribute('aria-label',isLight?'Switch to dark appearance':'Switch to light appearance');
     mobileToggle.title=isLight?'Switch to dark appearance':'Switch to light appearance';
-    const glyph=mobileToggle.querySelector('.mobile-theme-glyph');
-    if(glyph)glyph.textContent=isLight?'☾':'☀';
+    // Monochrome SVG icons are selected by body.light; avoid emoji substitution on iOS.
   }
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',isLight?'#f6f4f1':'#09090b');
   try{localStorage.setItem('portfolio-theme',t)}catch{}
