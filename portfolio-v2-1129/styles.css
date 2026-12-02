@@ -415,3 +415,16 @@ body.light .project-card .project-art{color:#c84740}
 .mobile-theme-glyph .mobile-theme-moon{display:none}
 body.light .mobile-theme-glyph .mobile-theme-sun{display:none}
 body.light .mobile-theme-glyph .mobile-theme-moon{display:block}
+
+/* Portaled Spider Silk positioning guard. Never expose an unmeasured
+   viewport button, and never draw the effect away from its hero anchor. */
+.spider-stage:not(.spider-ready),.spider-stage.spider-offscreen{visibility:hidden;pointer-events:none}
+@media (min-width:1081px) and (pointer:fine){
+  .spider-slot:not(.spider-ready) .mobile-hire-link{
+    display:inline-flex;align-items:center;justify-content:space-between;gap:12px;
+    width:100%;height:46px;padding:6px 6px 6px 19px;
+    border:1px solid rgba(255,255,255,.29);border-radius:999px;
+    background:#070707;color:#fff;text-decoration:none;font-size:12px;
+    font-weight:600;white-space:nowrap;position:relative;z-index:2
+  }
+}

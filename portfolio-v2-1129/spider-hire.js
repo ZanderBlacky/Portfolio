@@ -484,6 +484,15 @@ function __OriginkitBase_VenomButton(props) {
         // throughout, so a zoomed Framer canvas or a CSS-scaled parent changes nothing.
         const pill = { x: 0, y: 0, w: 0, h: 0, r: 0, ls: 0, P: 1 };
         const measure = () => {
+            // The portaled button is only meaningful while its original slot
+            // is visible. Suppress the viewport-wide overlay everywhere else.
+            if (spiderSlot) {
+                const box = spiderSlot.getBoundingClientRect();
+                const visible = box.width > 0 && box.height > 0 &&
+                    box.bottom > 0 && box.top < window.innerHeight &&
+                    box.right > 0 && box.left < window.innerWidth;
+                stage.classList.toggle("spider-offscreen", !visible);
+            }
             // Follow the original hero location in viewport coordinates.
             // This is recomputed on each animation frame, including while scrolling.
             if (spiderSlot) {
@@ -1201,6 +1210,10 @@ function __OriginkitBase_VenomButton(props) {
         ro.observe(stage);
         ro.observe(btn);
         fit();
+        // Reveal the portaled effect only after its coordinate system is measured.
+        // The in-slot static Hire Me link remains usable if initialization fails.
+        stage.classList.add("spider-ready");
+        spiderSlot?.classList.add("spider-ready");
         raf = requestAnimationFrame(frame);
         return () => {
             cancelAnimationFrame(raf);
@@ -1214,6 +1227,8 @@ function __OriginkitBase_VenomButton(props) {
             btn.removeEventListener("keyup", onKeyUp);
             btn.removeEventListener("blur", onKeyUp);
             glc.removeEventListener("webglcontextlost", onContextLost);
+            stage.classList.remove("spider-ready");
+            spiderSlot?.classList.remove("spider-ready");
             stage.style.cursor = "";
             btn.style.cursor = "";
             btn.style.transform = "";
