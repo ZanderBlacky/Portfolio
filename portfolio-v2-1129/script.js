@@ -16,12 +16,12 @@ toggle.addEventListener('click',()=>setMenu(true));$('#menu-close').addEventList
 if('IntersectionObserver' in window){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});$$('.reveal').forEach(e=>obs.observe(e))}else $$('.reveal').forEach(e=>e.classList.add('visible'));
 function intro(){if(reduce){loader.remove();return}const start=performance.now();function tick(now){const t=Math.min(1,(now-start)/1050),ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,v=Math.round(ease*100);progress.textContent=String(v).padStart(3,'0');fill.style.width=v+'%';if(t<1)requestAnimationFrame(tick);else{loader.classList.add('finished');setTimeout(()=>loader.remove(),950)}}requestAnimationFrame(tick)}
 window.addEventListener('load',intro,{once:true});setTimeout(()=>{if(document.contains(loader))intro()},5000);
-// Desktop cursor-following character. All 152 lossless PNG frames cropped only in empty black side margins
+// Desktop cursor-following character. All 152 high-quality WebP frames cropped only in empty black side margins
 // are decoded once and RETAINED, eliminating repeat network/decode stalls on
 // fast sweeps. Mobile, touch and reduced-motion never request these assets.
 const image=$('#character-frame'),hero=$('#home'),actor=$('#hero-character');
 const COUNT=152,CENTER=65,WIDTH=1024,HEIGHT=1080;
-const path=i=>'assets/character/frame-'+String(i).padStart(3,'0')+'.png';
+const path=i=>'assets/character/frame-'+String(i).padStart(3,'0')+'.webp';
 const animationMode=matchMedia('(min-width:701px) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const canvas=document.createElement('canvas');
