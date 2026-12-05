@@ -31,8 +31,8 @@ const ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
 actor.insertBefore(canvas,actor.querySelector('.char-bottom-fade'));
 Object.assign(canvas.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'contain',display:'block',visibility:'hidden'});
 const decoded=new Array(COUNT),loading=new Set();
-let target=CENTER,current=CENTER,shown=-1,rafId=null,last=0,epoch=0;
-let nextQueue=[],busy=0,active=false;
+let target=CENTER,current=CENTER,shown=-1,rafId=null,last=0;
+let nextQueue=[],busy=0,active=false,bulkQueued=false;
 function paint(i){
  const im=decoded[i];if(!im)return false;
  ctx.drawImage(im,0,0,WIDTH,HEIGHT);
@@ -52,13 +52,13 @@ function pump(){
  while(busy<10&&nextQueue.length){
   const index=nextQueue.shift();
   if(decoded[index]||loading.has(index))continue;
-  busy++;loading.add(index);const gen=epoch;
+  busy++;loading.add(index);
   const img=new Image();img.decoding='async';img.src=path(index);
   img.decode().then(()=>{
-   if(active&&gen===epoch){decoded[index]=img;
+   if(active){decoded[index]=img;
     if(shown<0&&index===CENTER)paint(CENTER);
    }
-  }).catch(()=>{}).finally(()=>{loading.delete(index);busy--;if(active&&gen===epoch)pump()});
+  }).catch(()=>{}).finally(()=>{loading.delete(index);busy--;if(active)pump()});
  }
 }
 function requestPriority(index){
@@ -90,6 +90,7 @@ function moveCharacter(e){
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
  const x=clamp((e.clientX-r.left)/r.width,0,1);
  target=x<=.5?(COUNT-1)+(CENTER-(COUNT-1))*(2*x):CENTER*(2-2*x);
+ if(!bulkQueued){bulkQueued=true;queueAll()}
  requestPriority(Math.round(target));
 }
 hero.addEventListener('pointermove',moveCharacter,{passive:true});
@@ -103,7 +104,7 @@ function animate(now){
  current+=(target-current)*(1-Math.exp(-dt*21));
  if(Math.abs(current-target)<.02)current=target;
  const desired=clamp(Math.round(current),0,COUNT-1);
- if(!decoded[desired])requestPriority(desired);
+ if(bulkQueued&&!decoded[desired])requestPriority(desired);
  // Never blank the character; use the nearest already decoded pose.
  const candidate=closestReady(desired);
  if(candidate>=0&&candidate!==shown)paint(candidate);
@@ -111,17 +112,17 @@ function animate(now){
 }
 function syncCharacter(){
  if(!animationMode.matches){
-  active=false;epoch++;
+  active=false;bulkQueued=false;
   if(rafId!==null)cancelAnimationFrame(rafId);
   rafId=null;canvas.style.visibility='hidden';image.removeAttribute('src');
   nextQueue=[];for(let i=0;i<COUNT;i++)decoded[i]=null;
   target=current=CENTER;shown=-1;return;
  }
  if(active)return;
- active=true;epoch++;target=current=CENTER;shown=-1;
+ active=true;target=current=CENTER;shown=-1;
  actor.style.setProperty('--actor-shift','0%');
  image.src=path(CENTER);
- queueAll();last=performance.now();rafId=requestAnimationFrame(animate);
+ nextQueue=[CENTER];pump();last=performance.now();rafId=requestAnimationFrame(animate);
 }
 animationMode.addEventListener?.('change',syncCharacter);
 syncCharacter();
