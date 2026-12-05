@@ -1,0 +1,16 @@
+.lab-page{min-height:100svh;background:radial-gradient(ellipse at 50% 70%,#3c0b134a,transparent 65%),#09090b;display:flex;flex-direction:column}
+.lab-page header{position:relative}
+.lab-page main{flex:1;display:flex;align-items:center}
+.lab-stage{padding:75px 0;max-width:980px}
+.lab-stage .status-pill{margin-top:22px}
+.lab-stage h1{font-size:clamp(65px,14vw,180px);letter-spacing:-.09em;line-height:.95;margin:22px 0}
+.lab-stage p{font-size:clamp(15px,2vw,20px);line-height:1.7;color:#b7adb2;max-width:650px;margin-bottom:32px}
+.lab-strip{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #ffffff3b;padding:20px 0;color:#93878e;letter-spacing:.13em;font-size:11px}
+@media(max-width:600px){
+  .lab-strip{flex-direction:column}
+  .lab-strip > :first-child{
+    font-size:clamp(8px,2.5vw,11px);
+    letter-spacing:.06em;
+    white-space:nowrap;
+  }
+}

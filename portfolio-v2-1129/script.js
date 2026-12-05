@@ -14,7 +14,27 @@ function syncNavigation(e){if(e.matches && menu.classList.contains('open'))setMe
 desktopNavQuery.addEventListener?.('change',syncNavigation);
 toggle.addEventListener('click',()=>setMenu(true));$('#menu-close').addEventListener('click',()=>setMenu(false));$$('.menu-links a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false);if(e.key==='Tab'&&menu.classList.contains('open')){const focusable=$$('.menu-overlay a,.menu-overlay button');const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 if('IntersectionObserver' in window){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});$$('.reveal').forEach(e=>obs.observe(e))}else $$('.reveal').forEach(e=>e.classList.add('visible'));
-function intro(){if(reduce){loader.remove();return}const start=performance.now();function tick(now){const t=Math.min(1,(now-start)/1050),ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,v=Math.round(ease*100);progress.textContent=String(v).padStart(3,'0');fill.style.width=v+'%';if(t<1)requestAnimationFrame(tick);else{loader.classList.add('finished');setTimeout(()=>loader.remove(),950)}}requestAnimationFrame(tick)}
+function intro(){
+ if(reduce){loader.remove();return}
+ const start=performance.now(),fullDuration=1050,finishDuration=280;
+ let readyAt=Infinity;
+ // The responsive picture selects the centre pose on desktop and the static portrait elsewhere.
+ const heroImages=[$('.name-logo'),$('.hero-mobile-portrait img')];
+ Promise.all(heroImages.map(img=>img.decode())).then(()=>{readyAt=performance.now()}).catch(()=>{});
+ function tick(now){
+  const elapsed=(now-start)/fullDuration;
+  const readyProgress=(readyAt-start)/fullDuration;
+  const finish=now>=readyAt?readyProgress+(1-readyProgress)*(now-readyAt)/finishDuration:0;
+  const t=Math.min(1,Math.max(elapsed,finish));
+  const ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const value=Math.round(ease*100);
+  progress.textContent=String(value).padStart(3,'0');
+  fill.style.width=value+'%';
+  if(t<1)requestAnimationFrame(tick);
+  else{loader.classList.add('finished');setTimeout(()=>loader.remove(),950)}
+ }
+ requestAnimationFrame(tick);
+}
 intro();
 // Desktop cursor-following character. All 152 high-quality WebP frames cropped only in empty black side margins
 // are decoded once and RETAINED, eliminating repeat network/decode stalls on
