@@ -14,43 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<style>
-  :root{color-scheme:dark}
-  html,body{min-height:100%;background:#09090b;color:#f5f4f3}
-  .error-page{position:relative;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
-  .error-page::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 55% 48% at 50% 51%,rgba(138,17,31,.17),transparent 76%),#09090b}
-  .error-page::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.24;pointer-events:none;background-image:linear-gradient(#e5091412 1px,transparent 1px),linear-gradient(90deg,#e5091412 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,transparent 6%,#000 45%,transparent 94%)}
-  .error-header{height:92px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}
-  .error-header .wordmark{font-size:27px}
-  .error-header a:last-child{font-size:12px;color:#bdb7bb;transition:color .2s}
-  .error-header a:last-child:hover{color:white}
-  .error-main{flex:1;display:grid;place-items:center;padding:50px 0 75px}
-  .error-content{text-align:center;width:min(720px,100%)}
-  .error-eyebrow{display:inline-flex;align-items:center;gap:12px;color:#c2b9be;font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
-  .error-dot{display:inline-block;width:7px;height:7px;background:#e50914;border-radius:50%;box-shadow:0 0 16px #e50914b0}
-  .error-number{font-size:clamp(120px,25vw,280px);font-weight:800;line-height:.83;letter-spacing:-.115em;margin:33px 0 32px;padding-right:.11em;color:#f5f4f3;text-shadow:0 16px 100px #e5091422}
-  .error-number span{color:#e50914}
-  .error-title{font-size:clamp(25px,4.2vw,43px);line-height:1.17;letter-spacing:-.055em;font-weight:700;margin:0 0 17px}
-  .error-description{margin:0 auto;color:#a8a4a5;font-size:clamp(14px,1.8vw,17px);line-height:1.75;max-width:510px}
-  .error-actions{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:34px}
-  .error-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:160px;min-height:49px;padding:12px 19px;border-radius:999px;border:1px solid #ffffff30;font-size:12px;font-weight:700;transition:transform .25s,border-color .25s,background .25s}
-  .error-link:hover{transform:translateY(-2px);border-color:#ffffff65}
-  .error-link.primary{background:#e50914;border-color:#e50914;color:white}
-  .error-link.primary:hover{background:#c80812}
-  .error-link.secondary{background:#ffffff08}
-  .error-terminal{max-width:480px;margin:48px auto 0;text-align:left;border:1px solid #ffffff22;border-radius:15px;background:#101013c9;overflow:hidden;box-shadow:0 25px 75px #0006}
-  .error-terminal-bar{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:#ffffff08;border-bottom:1px solid #ffffff14;color:#8d858b;font-size:10px;letter-spacing:.14em}
-  .error-lights{display:flex;gap:5px}
-  .error-lights i{display:block;width:7px;height:7px;background:#4d454a;border-radius:50%}
-  .error-lights i:first-child{background:#e50914}
-  .error-terminal-code{padding:19px 20px 21px;font:12px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;color:#9c9699;overflow-wrap:anywhere}
-  .error-terminal-code .prompt{color:#e50914}
-  .error-terminal-code .path{color:#f3eff0}
-  .error-terminal-code .error-output{color:#ef747c}
-  .error-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:21px 0 27px;color:#756f73;font-size:10px;letter-spacing:.12em;border-top:1px solid #ffffff13}
-  @media(max-width:600px){.error-header{height:74px}.error-main{padding:55px 0 60px}.error-number{margin:26px 0}.error-terminal{margin-top:35px}.error-footer{justify-content:center;text-align:center}.error-link{min-width:145px}}
-  @media(prefers-reduced-motion:reduce){.error-link{transition:none}}
-</style>
+<link rel="stylesheet" href="/404.css">
 </head>
 <body>
 <div class="error-page">
@@ -62,7 +26,7 @@
     <div class="error-content">
       <div class="error-eyebrow"><span class="error-dot" aria-hidden="true"></span> REQUEST FAILED · RESOURCE NOT FOUND</div>
       <h1 class="error-number" aria-label="Error 404">4<span>0</span>4</h1>
-      <h2 class="error-title">This path leads nowhere<span style="color:#e50914">.</span></h2>
+      <h2 class="error-title">This path leads nowhere<span class="error-period">.</span></h2>
       <p class="error-description">The page may have moved, the link may be broken, or the address may be incorrect. Let's get you back to familiar territory.</p>
       <div class="error-actions">
         <a href="/" class="error-link primary">Back to homepage <span aria-hidden="true">↗</span></a>
@@ -76,6 +40,6 @@
   </main>
   <footer class="error-footer wrap"><span>© 2026 LAVAN SIVAKUMAR</span><span>SECURITY · ENGINEERING · RESEARCH</span></footer>
 </div>
-<script>document.getElementById('requested-path').textContent=(location.pathname+location.search).slice(0,120);</script>
+<script src="/404.js"></script>
 </body>
 </html>
