@@ -19,7 +19,7 @@ HOST = "lavansivakumar.co.uk"
 ORIGIN = "https://" + HOST
 API = "https://api.indexnow.org/indexnow"
 KEY = "5bc3539a2694e7c40b953c1f670c6d15"
-PAGES = {"/": "index.html", "/hackme": "hackme.html"}
+PAGES = {"/": "index.html", "/hackme": "hackme.html", "/about": "about.html"}
 SOURCE = Path(__file__).resolve().parents[1] / "portfolio-v2-1129"
 SITE = Path("/opt/portfolio/site")
 STATE = Path("/opt/portfolio/indexnow/state.sqlite3")
@@ -129,7 +129,7 @@ def run(mode, source, site, state):
     # Read-only dry runs never create a file or initialise a baseline.
     if mode == "dry-run" and not state.exists():
         verify(source, site)
-        logging.info("Verified both pages. No baseline yet. Initialisation would send nothing.")
+        logging.info("Verified all supported pages. No baseline yet. Initialisation would send nothing.")
         return
     access = {"dry-run": "ro", "submit": "rw", "init": "rwc"}[mode]
     database = state.resolve().as_uri() + "?mode=" + access
@@ -138,7 +138,8 @@ def run(mode, source, site, state):
         if mode == "init":
             db.execute("CREATE TABLE pages (url TEXT PRIMARY KEY, digest TEXT NOT NULL)")
         previous = dict(db.execute("SELECT url, digest FROM pages"))
-        if mode != "init" and set(previous) != {ORIGIN + path for path in PAGES}:
+        legacy = {ORIGIN + "/", ORIGIN + "/hackme"}
+        if mode != "init" and set(previous) not in (legacy, {ORIGIN + path for path in PAGES}):
             raise ValueError("Incomplete baseline. Inspect or restore the state database.")
         current = verify(source, site)
         changed = [url for url in current if current[url] != previous.get(url)]
@@ -153,7 +154,9 @@ def run(mode, source, site, state):
             logging.info("Submitting %s", changed)
             status = request(API, json.dumps(payload).encode("utf-8"))
             logging.info("HTTP %d: %s", status, "key validation pending" if status == 202 else "received")
-        db.executemany("INSERT OR REPLACE INTO pages VALUES (?, ?)", current.items())
+        # Initialise only the original baseline. A newly published profile stays pending.
+        records = [(url, current[url]) for url in changed if mode != "init" or url in legacy]
+        db.executemany("INSERT OR REPLACE INTO pages VALUES (?, ?)", records)
         db.commit()
         if mode == "init":
             logging.info("Verified baseline saved. No submission.")

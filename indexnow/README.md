@@ -25,7 +25,7 @@ python3 indexnow/notify.py --init
 
 This installation publishes only the public ownership file. The checkout and existing website HTML must already match the approved release. If either page differs, use the normal authorised portfolio deployment to publish the approved version before initialisation. An HTTPS or SSH Git remote can identify the same repository. The example checks the verified HTTPS spelling. An administrator can provision the private directory for the deployment user if that user cannot create it.
 
-Initialisation verifies both pages and records their SHA-256 hashes. It makes no API request and refuses to replace an existing baseline. Dry runs make public verification GETs, log pending URLs and do not create or modify state. The existing robots file points to the sitemap, which already lists both supported canonical URLs.
+Initialisation verifies all three pages and records the original homepage and HackMe SHA-256 hashes. It makes no API request and refuses to replace an existing baseline. Dry runs make public verification GETs, log pending URLs and do not create or modify state. The profile remains pending until its first approved submission succeeds. Existing two-page databases upgrade on successful submission without reinitialisation. The existing robots file points to the sitemap, which already lists all three supported canonical URLs.
 
 ## Future deployments and notification approval
 
@@ -50,9 +50,9 @@ python3 indexnow/notify.py --submit
 
 ## Verification and state
 
-The hook checks the ownership file and both pages against the checkout, published disk files and HTTPS responses. It requires HTTP 200, the expected MIME types, exact bytes, one matching canonical per page and no detected noindex/none directive. Redirects, error pages, stale caches and partial HTML releases fail closed. An edge service that rewrites HTML or its line endings will also prevent submission. Serve the public key as text/plain. A production-only check can be performed with the dry-run command above.
+The hook checks the ownership file and all three pages against the checkout, published disk files and HTTPS responses. It requires HTTP 200, the expected MIME types, exact bytes, one matching canonical per page and no detected noindex/none directive. Redirects, error pages, stale caches and partial HTML releases fail closed. An edge service that rewrites HTML or its line endings will also prevent submission. Serve the public key as text/plain. A production-only check can be performed with the dry-run command above.
 
-The allowlist contains only `https://lavansivakumar.co.uk/` and `https://lavansivakumar.co.uk/hackme`. Changes to a page's HTML trigger a notification. Asset-only edits, unchanged deployments and key installation alone do not. The persistent SQLite database at `/opt/portfolio/indexnow/state.sqlite3` serialises submitters, tracks the last acknowledged version per URL and must remain outside the web root. Back it up while the hook is idle. Restore it if lost; deliberately initialising a new baseline skips historical changes.
+The allowlist contains only `https://lavansivakumar.co.uk/`, `https://lavansivakumar.co.uk/hackme` and `https://lavansivakumar.co.uk/about`. Changes to a page's HTML trigger a notification. Asset-only edits, unchanged deployments and key installation alone do not. The persistent SQLite database at `/opt/portfolio/indexnow/state.sqlite3` serialises submitters, tracks the last acknowledged version per URL and must remain outside the web root. Back it up while the hook is idle. Restore it if lost; deliberately initialising a new baseline skips historical changes.
 
 ## Delivery and troubleshooting
 

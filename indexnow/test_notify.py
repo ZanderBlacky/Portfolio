@@ -1,3 +1,4 @@
+from contextlib import closing
 import io
 import json
 from email.message import Message
@@ -57,7 +58,8 @@ class HookTests(unittest.TestCase):
         self.hook("submit")
         self.change()
         self.hook("dry-run")
-        self.assertFalse(self.posts)
+        self.assertEqual(self.posts[0]["urlList"], [notify.ORIGIN + "/about"])
+        self.posts.clear()
         self.api_status = 202
         self.hook("submit")
         self.hook("submit")
@@ -66,6 +68,28 @@ class HookTests(unittest.TestCase):
             "urlList": [notify.ORIGIN + "/hackme"]}])
         with self.assertRaises(sqlite3.Error):
             self.hook("init")
+
+    def test_legacy_history_and_new_url(self):
+        import hashlib
+        with closing(sqlite3.connect(self.state)) as db, db:
+            db.execute("CREATE TABLE pages (url TEXT PRIMARY KEY, digest TEXT NOT NULL)")
+            for path in ("/", "/hackme"):
+                url = notify.ORIGIN + path
+                db.execute("INSERT INTO pages VALUES (?, ?)", (url, hashlib.sha256(self.live[url][1]).hexdigest()))
+        self.hook("dry-run")
+        self.assertFalse(self.posts)
+        self.api_status = 422
+        with self.assertRaises(ValueError):
+            self.hook("submit")
+        with closing(sqlite3.connect(self.state)) as db, db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM pages").fetchone()[0], 2)
+        self.api_status = 200
+        self.hook("submit")
+        self.hook("submit")
+        self.assertEqual([p["urlList"] for p in self.posts], [[notify.ORIGIN + "/about"]] * 2)
+        self.publish("about.html", "/about", (self.source / "about.html").read_bytes() + b"changed")
+        self.hook("submit")
+        self.assertEqual(self.posts[-1]["urlList"], [notify.ORIGIN + "/about"])
 
     def test_uninitialised_submit_refused(self):
         with self.assertRaises(ValueError):
