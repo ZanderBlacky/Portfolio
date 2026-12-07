@@ -428,3 +428,7 @@ body.light .mobile-theme-glyph .mobile-theme-moon{display:block}
     font-weight:600;white-space:nowrap;position:relative;z-index:2
   }
 }
+
+/* Keep the profile link separate from the contact links. */
+.footer-links .footer-about-link{margin-inline-start:auto}
+@media(max-width:700px){.footer-links{column-gap:16px;row-gap:12px}.footer-links .footer-about-link{margin-inline-start:auto}}
